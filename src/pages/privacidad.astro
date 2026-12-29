@@ -1,0 +1,44 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const aaip = 'https://www.argentina.gob.ar/aaip';
+---
+
+<Layout title="Política de privacidad | LCA Carpintería">
+    <main class="mx-auto max-w-2xl px-4 py-12 text-[#0b090a] leading-relaxed">
+        <a href="/" class="underline font-bold">Volver al inicio</a>
+        <h1 class="mt-8 text-3xl font-bold">Política de privacidad</h1>
+
+        <h2 class="mt-8 text-xl font-bold">Quién recibe tus datos</h2>
+        <p class="mt-2">LCA Carpintería, cuando completás el formulario de contacto de este sitio.</p>
+
+        <h2 class="mt-8 text-xl font-bold">Qué datos pedimos</h2>
+        <p class="mt-2">
+            Tu nombre, tu correo electrónico y el mensaje. Son necesarios para poder responderte: sin ellos no podemos
+            recibir la consulta. El teléfono es opcional.
+        </p>
+
+        <h2 class="mt-8 text-xl font-bold">Para qué los usamos</h2>
+        <p class="mt-2">
+            Solo para responder tu consulta y preparar el presupuesto que nos pidas. No los vendemos, no los cedemos y no
+            los usamos para enviarte publicidad.
+        </p>
+
+        <h2 class="mt-8 text-xl font-bold">Por dónde pasan</h2>
+        <p class="mt-2">
+            El formulario se envía a través de Formspree, un servicio de Estados Unidos que recibe el mensaje y nos lo
+            reenvía. Al enviarlo aceptás ese paso.
+        </p>
+
+        <h2 class="mt-8 text-xl font-bold">Tus derechos</h2>
+        <p class="mt-2">
+            Podés pedir que te mostremos, corrijamos o borremos tus datos, sin costo, escribiéndonos desde el
+            <a href="/#contacto" class="underline font-bold">formulario de contacto</a> con el mismo correo que usaste.
+        </p>
+        <p class="mt-2">
+            La Agencia de Acceso a la Información Pública, órgano de control de la Ley 25.326, atiende las denuncias y
+            reclamos por incumplimiento de las normas de protección de datos personales:
+            <a href={aaip} class="underline font-bold">argentina.gob.ar/aaip</a>.
+        </p>
+    </main>
+</Layout>
