@@ -52,7 +52,8 @@ import { Navigation, Pagination, Autoplay } from 'swiper/modules';
             <div class="md:hidden ml-auto">
                 <button 
                     id="mobile-menu-toggle" 
-                    class="text-eerie_black-500 focus:outline-none"
+                    aria-label="Abrir o cerrar el menú"
+                    class="p-3 -mr-2 text-white"
                 >
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
@@ -64,7 +65,7 @@ import { Navigation, Pagination, Autoplay } from 'swiper/modules';
         {/* Mobile Menu Dropdown */}
         <div 
             id="mobile-menu" 
-            class="fixed top-20 left-0 w-full bg-white_smoke-500 backdrop-blur-sm shadow-md transform -translate-x-full transition-transform duration-300 ease-in-out will-change-transform md:hidden"
+            class="fixed top-20 left-0 w-full bg-[#0b090a] shadow-md transform -translate-x-full transition-transform duration-300 ease-in-out will-change-transform md:hidden"
         >
             <div class="container mx-auto px-4 py-4 space-y-4">
                 <a 
@@ -138,13 +139,9 @@ import { Navigation, Pagination, Autoplay } from 'swiper/modules';
                 const scrollY = window.scrollY;
                 const heroHeight = heroSection.offsetHeight;
 
-                if (scrollY > 50) {
-                    navbar.classList.add('bg-white_smoke-500', 'shadow-md');
-                    navbar.classList.remove('bg-white_smoke-500', 'backdrop-blur-sm');
-                } else {
-                    navbar.classList.remove('bg-white_smoke-500', 'shadow-md');
-                    navbar.classList.add('bg-white_smoke-500', 'backdrop-blur-sm');
-                }
+                // Con fondo sólido el menú se lee sobre las secciones claras.
+                navbar.classList.toggle('bg-[#0b090a]', scrollY > 50);
+                navbar.classList.toggle('shadow-md', scrollY > 50);
             };
 
             window.addEventListener('scroll', handleScroll);
@@ -558,16 +555,20 @@ import { Navigation, Pagination, Autoplay } from 'swiper/modules';
                         ></textarea>
                     </div>
                     
+                    <p class="mb-4 text-sm text-eerie_black-500">
+                        Usamos tu nombre, correo, teléfono y mensaje solo para responder tu consulta. No los vendemos ni los usamos para publicidad.
+                    </p>
+
                     <div class="mb-4">
-                        <label class="flex items-center">
+                        <label class="flex items-start">
                             <input 
                                 type="checkbox" 
                                 name="privacy" 
                                 required 
-                                class="mr-2 rounded text-blue-600 focus:ring-blue-500"
+                                class="mr-2 mt-1 shrink-0 rounded text-blue-600 focus:ring-blue-500"
                             />
                             <span class="text-sm text-eerie_black-500">
-                                Acepto la política de privacidad y tratamiento de datos
+                                Leí la <a href="/privacidad" target="_blank" rel="noopener" class="underline font-bold">política de privacidad</a> y acepto que usen mis datos para responderme
                             </span>
                         </label>
                     </div>
@@ -589,7 +590,7 @@ import { Navigation, Pagination, Autoplay } from 'swiper/modules';
         <div class="container mx-auto px-4">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div class="text-center md:text-left">
-                    <h3 class="text-xl font-bold mb-4">LCA Carpintería</h3>
+                    <h3 class="text-xl font-bold mb-4 text-[#181517]">LCA Carpintería</h3>
                     <p class="text-sm text-[#181517] font-bold">
                         Transformamos la madera en arte, creando espacios únicos y funcionales para tu hogar.
                     </p>
@@ -600,11 +601,9 @@ import { Navigation, Pagination, Autoplay } from 'swiper/modules';
                         <li><a href="#inicio" class="text-[#181517] hover:text-eerie_black transition-colors">Inicio</a></li>
                         <li><a href="#proyectos" class="text-[#181517] hover:text-eerie_black transition-colors">Proyectos</a></li>
                         <li><a href="#contacto" class="text-[#181517] hover:text-eerie_black transition-colors">Contacto</a></li>
+                        <li><a href="/privacidad" class="text-[#181517] hover:text-eerie_black transition-colors">Política de privacidad</a></li>
                     </ul>
                 </div>
-            </div>
-            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
-                <p class="text-sm text-[#181517]">&copy; {new Date().getFullYear()} LCA Carpintería. Todos los derechos reservados.</p>
             </div>
         </div>
     </footer>
